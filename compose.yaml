@@ -1,0 +1,21 @@
+services:
+  gram-mock:
+    image: python:3.12-alpine
+    command: ["python", "-u", "/app/server.py"]
+    volumes:
+      - ./mock-gram:/app:ro
+      - ./data:/var/lib/lab-server
+    expose:
+      - "3000"
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    depends_on:
+      - gram-mock
+    ports:
+      - "127.0.0.1:18099:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./logs:/var/log/nginx
+    restart: unless-stopped

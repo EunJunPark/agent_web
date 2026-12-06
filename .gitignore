@@ -1,0 +1,30 @@
+# Runtime logs and state
+logs/*
+!logs/.gitkeep
+*.log
+*.pid
+*.sock
+__pycache__/
+*.py[cod]
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Local app data / exports
+state/
+data/
+exports/
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.db-shm
+*.db-wal
+config.local.*
+SESSION_WORK_LOG.txt
